@@ -1,0 +1,7 @@
+- User is participating in a 4-day AI hackathon in Cambodia focused on public open data.
+- Hackathon themes include Environment & Natural Resources, Smart City & Urban Services, and Health & Social Development.
+- Disqualification rule: applications without open data in their roadmap are automatically disqualified.
+- Selected project concept: A tool to verify viral social media claims about environmental events (fires/floods) using open data sources like NASA FIRMS and HDX rainfall data.
+- Alternative ideas discussed but deprioritized: real-time breach detection (infeasible), phishing watch for public services, and cafe WiFi security monitor.
+- Key open data sources identified: Open Development Cambodia, HDX Cambodia, World Bank, NASA FIRMS, Sentinel-2/Landsat.
+- Project must include problem statement, solution, demo video, team contribution, and roadmap with open data sources.

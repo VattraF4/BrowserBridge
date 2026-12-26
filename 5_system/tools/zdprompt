@@ -1,0 +1,10 @@
+#!/bin/bash
+A=$(cat $HOME/.zaidoor/approve-token)
+export WAYLAND_DISPLAY=wayland-0 DISPLAY=:0 XDG_RUNTIME_DIR=/run/user/1000
+S=/tmp/zdp.seen; touch $S
+while true; do
+curl -s -m 5 -H "x-approve-token: $A" http://127.0.0.1:8450/pending | while read -r id mode path || [ -n "$id" ]; do
+[ -z "$id" ] && continue; grep -qx "$id" $S && continue; echo "$id" >> $S
+if zenity --question --no-markup --timeout=60 --title="Door mount request" --ok-label="Allow once" --cancel-label="Deny" --text="Sandbox asks access to: $path (mode $mode)" </dev/null; then act=once; else act=reject; fi
+curl -s -m 5 -X POST -H "x-approve-token: $A" "http://127.0.0.1:8450/decide?id=$id&act=$act" >/dev/null
+done; sleep 2; done

@@ -1,0 +1,26 @@
+{
+  "host": "/home/z/my-project/work/Claude/bin/chhmounh-host",
+  "generated": "2026-12-13 03:15:58",
+  "bridge": {
+    "startup_pong_ms_median": 1.114,
+    "startup_pong_ms_p95": 1.176,
+    "ping64_us_median": 1077.6,
+    "ping8k_us_median": 1094.6,
+    "save_1MB_ms": 2.24,
+    "save_10MB_ms": 12.58,
+    "run_echo_ms_median": 5.402,
+    "run_echo_ms_p95": 5.519,
+    "run_seq100k_ms_median": 228.9,
+    "run_cat_secrets_ms_median": 692.4,
+    "max_rss_kb": 85524,
+    "cpu_ms": 1500.0,
+    "size_bytes": 2365544
+  },
+  "hub": {
+    "login_ms_median": 50.08,
+    "route_msgs": 2000,
+    "route_seconds": 0.068,
+    "route_msgs_per_sec": 29322.0,
+    "hub_max_rss_kb": 1940
+  }
+}

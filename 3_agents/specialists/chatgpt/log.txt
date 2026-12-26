@@ -1,0 +1,53 @@
+Netid State  Recv-Q Send-Q            Local Address:Port  Peer Address:Port
+udp   UNCONN 0      0                      10.0.3.1:53         0.0.0.0:*   
+udp   UNCONN 0      0                0.0.0.0%lxcbr0:67         0.0.0.0:*   
+udp   UNCONN 0      0                       0.0.0.0:45484      0.0.0.0:*   
+udp   UNCONN 0      0                   224.0.0.251:5353       0.0.0.0:*   
+udp   UNCONN 0      0                       0.0.0.0:5353       0.0.0.0:*   
+udp   UNCONN 0      0                       0.0.0.0:56998      0.0.0.0:*   
+udp   UNCONN 0      0      [fc42:5009:ba4b:5ab0::1]:53            [::]:*   
+udp   UNCONN 0      0                          [::]:5353          [::]:*   
+udp   UNCONN 0      0                             *:55232            *:*   
+udp   UNCONN 0      0                          [::]:39157         [::]:*   
+tcp   LISTEN 0      32                     10.0.3.1:53         0.0.0.0:*   
+tcp   LISTEN 0      4096                  127.0.0.1:9050       0.0.0.0:*   
+tcp   LISTEN 0      4096                  127.0.0.1:631        0.0.0.0:*   
+tcp   LISTEN 0      100                   127.0.0.1:8788       0.0.0.0:*   
+tcp   LISTEN 0      4096                  127.0.0.1:11434      0.0.0.0:*   
+tcp   LISTEN 0      4096                      [::1]:631           [::]:*   
+tcp   LISTEN 0      32     [fc42:5009:ba4b:5ab0::1]:53            [::]:*   
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p2  922G  104G  771G  12% /
+agent-popup2.py
+agent-popup2.py.bak-miku
+agent-popup2.py.bak-sbar
+agent-popup3.py
+agent-popup.py
+agent-popup.py.bak-big
+bbjob.py
+bblock.py
+bbpage.py
+bbsess.py
+board.py
+board.py.bak-delete
+board.py.bak-dup
+board.py.bak-lock
+hb_patch.py
+limitwatch.js
+limitwatch.js.bak-old
+make_assets.py
+mem.py
+mem.py.bak-realpath
+mem.py.bak-test
+popup2.log
+popup3.log
+popup-assets
+__pycache__
+scope_gate.py
+status.py
+summary.py
+telegram-sandbox.sh
+telegram-sandbox.sh.bak-display
+verify.py
+verify.py.bak-usage
+watch.py

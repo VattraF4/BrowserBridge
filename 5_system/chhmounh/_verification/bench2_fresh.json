@@ -1,0 +1,26 @@
+{
+  "host": "/home/z/my-project/work/Claude/target/release/chhmounh-host",
+  "generated": "2026-12-13 03:19:52",
+  "bridge": {
+    "startup_pong_ms_median": 1.114,
+    "startup_pong_ms_p95": 1.143,
+    "ping64_us_median": 1081.6,
+    "ping8k_us_median": 1096.0,
+    "save_1MB_ms": 2.3,
+    "save_10MB_ms": 12.5,
+    "run_echo_ms_median": 5.409,
+    "run_echo_ms_p95": 6.551,
+    "run_seq100k_ms_median": 230.0,
+    "run_cat_secrets_ms_median": 693.7,
+    "max_rss_kb": 85256,
+    "cpu_ms": 1460.0,
+    "size_bytes": 2365544
+  },
+  "hub": {
+    "login_ms_median": 50.08,
+    "route_msgs": 2000,
+    "route_seconds": 0.065,
+    "route_msgs_per_sec": 30633.2,
+    "hub_max_rss_kb": 2036
+  }
+}

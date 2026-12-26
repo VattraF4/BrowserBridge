@@ -1,0 +1,32 @@
+# request -> expected primary mode (grow to about 30)
+- "make a 60 second explainer video from this script": av
+- "write the script for a product video": writer
+- "design a YouTube thumbnail": designer
+- "resize and caption this clip for TikTok and Reels": social
+- "clean this CSV and chart monthly sales": analyst
+- "translate this app text to Khmer": translate
+- "fix the Rust build error in the bridge": builder
+- "scan my router for open ports": auditor
+- "solve this reverse engineering challenge": ctf
+- "clean up old files and check disk space": maintainer
+- "help me think through a hard decision": psychology
+- "normalize podcast audio to the right loudness": av
+- "write a blog post about our launch": writer
+- "make a logo and a brand color palette": designer
+- "compare three laptops with sources": analyst
+- "script, video and posts for a launch": leader (plan: writer, av, designer, social)
+# added 2026-12-19 agent1: boundary pairs, leader plans, paraphrase
+- "rewrite this launch note as a concise blog intro with no channels or hashtags": writer
+- "rewrite this launch note for LinkedIn and X with hashtags and a posting schedule": social
+- "cut a 20 second vertical teaser from this webinar and burn in captions": av
+- "review this login flow for vulnerabilities and report the riskiest finding": auditor
+- "solve this web challenge and give me the flag": ctf
+- "add a --json flag to the existing CLI and update its tests": builder
+- "fix the flaky parser test without changing the public API": maintainer
+- "compute cohort retention from this CSV and explain why the last cohort dropped": analyst
+- "research three competitors, design a landing page and draft the launch email": leader (plan: analyst, designer, writer)
+- "audit this repo for security issues, then fix the critical findings and add regression tests": leader (plan: auditor, maintainer)
+- "translate the onboarding guide into German, then turn it into a six slide deck": leader (plan: translate, designer)
+- "what is the TLDR of this dataset and what stands out": analyst
+- "puedes convertir este informe en una presentacion de cinco diapositivas": designer
+- "i keep procrastinating and feel stuck, help me understand why": psychology

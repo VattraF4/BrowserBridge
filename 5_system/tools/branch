@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+# branch : hypothesis tracker. Run from the case dir. events.jsonl is append-only (flock, hash chain). Set AGENT=agentN to label events.
+import sys, os, json, time, hashlib, fcntl, subprocess
+EV = "events.jsonl"; LK = ".branch.lock"
+CAP = os.path.expanduser("~/Claude/5_system/tools/cap")
+U = "usage: branch add B FAM CLAIM CONFIRM KILL [BUDGET] | run B -- CMD... | fact B TEXT VERIFIED|INFERRED [LOG] | kill|confirm|park B NOTE | extend B N | status | stuck | verify"
+def sha(p):
+    return hashlib.sha256(open(p, "rb").read()).hexdigest()
+def load():
+    if not os.path.exists(EV):
+        return []
+    return [json.loads(l) for l in open(EV) if l.strip()]
+def append(e):
+    with open(LK, "a") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        ev = load()
+        prev = ev[-1]["h"] if ev else "0"
+        e["seq"] = len(ev) + 1
+        e["t"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        e["who"] = os.environ.get("AGENT", "?")
+        e["prev"] = prev
+        e["h"] = hashlib.sha256((prev + json.dumps(e, sort_keys=True)).encode()).hexdigest()
+        with open(EV, "a") as f:
+            f.write(json.dumps(e) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+def state(ev):
+    B = {}
+    for e in ev:
+        k = e.get("b"); t = e["type"]
+        if t == "add":
+            B[k] = {"fam": e["fam"], "claim": e["claim"], "budget": e["budget"], "used": 0, "status": "open", "note": ""}
+        elif k in B:
+            if t == "cmd":
+                B[k]["used"] += 1
+            elif t == "extend":
+                B[k]["budget"] += e["n"]
+                if B[k]["status"] == "parked":
+                    B[k]["status"] = "open"
+            elif t in ("kill", "confirm", "park"):
+                B[k]["status"] = {"kill": "killed", "confirm": "confirmed", "park": "parked"}[t]
+                B[k]["note"] = e.get("note", "")
+    return B
+def verify():
+    ev = load(); prev = "0"; bad = 0
+    for e in ev:
+        x = dict(e); h = x.pop("h")
+        ok = x["prev"] == prev and hashlib.sha256((prev + json.dumps(x, sort_keys=True)).encode()).hexdigest() == h
+        if not ok:
+            print("CHAIN BROKEN at seq", e["seq"]); bad += 1
+        prev = h
+        if e.get("log"):
+            if not os.path.exists(e["log"]) or not (sha(e["log"]) == e["sha"]):
+                print("EVIDENCE CHANGED seq", e["seq"], e["log"]); bad += 1
+    print("verify:", len(ev), "events,", bad, "problems")
+    sys.exit(1 if bad else 0)
+a = sys.argv[1:]
+if not a:
+    sys.exit(U)
+c = a[0]
+if c == "add" and len(a) >= 6:
+    B = state(load())
+    if a[1] in B:
+        sys.exit("branch exists")
+    for k, v in B.items():
+        if v["fam"] == a[2] and v["status"] == "killed":
+            print("WARN family already killed in", k, "lesson:", v["note"])
+    append({"type": "add", "b": a[1], "fam": a[2], "claim": a[3], "confirm": a[4], "kill": a[5], "budget": int(a[6]) if len(a) > 6 else 15})
+elif c == "run" and len(a) > 3 and a[2] == "--":
+    b = a[1]; B = state(load())
+    if b not in B:
+        sys.exit("no such branch")
+    s = B[b]
+    if not (s["status"] == "open"):
+        sys.exit("branch is " + s["status"])
+    if s["used"] >= s["budget"]:
+        append({"type": "park", "b": b, "note": "budget_exhausted"})
+        sys.exit("budget exhausted, parked; run: branch extend B N")
+    rc = subprocess.run([CAP, b] + a[3:]).returncode
+    logs = sorted(f for f in os.listdir("out/" + b) if f.endswith(".log"))
+    p = "out/" + b + "/" + logs[-1]
+    append({"type": "cmd", "b": b, "argv": " ".join(a[3:])[:200], "rc": rc, "log": p, "sha": sha(p)})
+    sys.exit(rc)
+elif c == "fact" and len(a) >= 4:
+    p = a[4] if len(a) > 4 else ""
+    if a[3] == "VERIFIED" and not os.path.exists(p):
+        sys.exit("VERIFIED needs an existing evidence log path")
+    e = {"type": "fact", "b": a[1], "text": a[2], "level": a[3]}
+    if p:
+        e["log"] = p; e["sha"] = sha(p)
+    append(e)
+elif c in ("kill", "confirm", "park") and len(a) >= 3:
+    append({"type": c, "b": a[1], "note": a[2]})
+elif c == "extend" and len(a) >= 3:
+    append({"type": "extend", "b": a[1], "n": int(a[2])})
+elif c == "status":
+    for k, v in state(load()).items():
+        print(k, v["status"], str(v["used"]) + "/" + str(v["budget"]), v["fam"], "|", v["claim"][:60])
+elif c == "stuck":
+    ev = load(); since = 0
+    for e in ev:
+        if e["type"] == "confirm" or (e["type"] == "fact" and e["level"] == "VERIFIED"):
+            since = 0
+        elif e["type"] == "cmd":
+            since += 1
+    fams = {}
+    for v in state(ev).values():
+        if v["status"] == "killed":
+            fams[v["fam"]] = fams.get(v["fam"], 0) + 1
+    hit = [f for f, n in fams.items() if n >= 2]
+    if since >= 10 or hit:
+        print("STUCK: commands since last verified fact =", since, "| families killed twice:", hit)
+        print("Next: stuck DIR (U2 artifact table), flip one assumption (U4), or park (U7).")
+    else:
+        print("not stuck: commands since last verified fact =", since)
+elif c == "verify":
+    verify()
+else:
+    sys.exit(U)

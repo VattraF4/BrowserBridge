@@ -1,0 +1,171 @@
+#!/usr/bin/env bash
+# memhealth.sh - read-only health report for the CHH memory hub.
+# Debian 13 / bash. The only file this script writes is $H/memd/health.txt.
+# Exit 0 if all checks OK, 1 if any WARN.
+set -u
+
+ROOT="${MEMHEALTH_ROOT:-$HOME}"
+H="$ROOT/.chhmounh/hub"
+MEMD="$H/memd"
+REPORT="$MEMD/health.txt"
+NOW=$(date +%s)
+
+WARN=0
+LINES=()
+
+emit() {
+  LINES+=("$1 $2 $3")
+  [ "$1" = "WARN" ] && WARN=1
+  return 0
+}
+
+age_min() {
+  local mt
+  mt=$(stat -c %Y -- "$1" 2>/dev/null) || return 1
+  echo $(( (NOW - mt) / 60 ))
+}
+
+# --- 1. TCP listener on 127.0.0.1:8788 ---
+if command -v ss >/dev/null 2>&1; then
+  if ss -ltn 2>/dev/null | awk '{print $4}' | grep -qx '127.0.0.1:8788'; then
+    emit OK tcp_8788 "listening on 127.0.0.1:8788"
+  else
+    emit WARN tcp_8788 "no listener on 127.0.0.1:8788"
+  fi
+else
+  emit WARN tcp_8788 "ss not available"
+fi
+
+# --- 2. messages.log modified within 60 minutes ---
+if [ -f "$H/memd/buffer.log" ]; then
+  a=$(age_min "$H/memd/buffer.log")
+  if [ -n "$a" ] && [ "$a" -le 60 ]; then
+    emit OK capture "modified ${a}m ago"
+  else
+    emit WARN capture "modified ${a:-unknown}m ago (limit 60m)"
+  fi
+else
+  emit WARN capture "missing: $H/memd/buffer.log"
+fi
+
+# --- 3. buffer.log not both non-empty and older than 30 minutes ---
+buf="$MEMD/buffer.log"
+if [ -s "$buf" ]; then
+  a=$(age_min "$buf")
+  if [ -n "$a" ] && [ "$a" -gt 30 ]; then
+    emit WARN buffer_log "non-empty and stale (${a}m old)"
+  else
+    emit OK buffer_log "non-empty and fresh (${a:-0}m old)"
+  fi
+else
+  emit OK buffer_log "empty or absent"
+fi
+
+# --- 4. pending: at most 20 files, none older than 30 minutes ---
+pend="$MEMD/pending"
+if [ -d "$pend" ]; then
+  pc=$(find "$pend" -maxdepth 1 -type f 2>/dev/null | wc -l | tr -d '[:space:]')
+  stale=$(find "$pend" -maxdepth 1 -type f -mmin +30 2>/dev/null | wc -l | tr -d '[:space:]')
+  if [ "$pc" -gt 20 ] || [ "$stale" -gt 0 ]; then
+    emit WARN pending "count=$pc, older_than_30m=$stale"
+  else
+    emit OK pending "count=$pc, none older than 30m"
+  fi
+else
+  emit OK pending "dir absent"
+fi
+
+# --- 5. failed: no files newer than 24 hours (missing is OK) ---
+fail="$MEMD/failed"
+if [ -d "$fail" ]; then
+  recent=$(find "$fail" -maxdepth 1 -type f -mmin -1440 2>/dev/null | wc -l | tr -d '[:space:]')
+  if [ "$recent" -gt 0 ]; then
+    emit WARN failed "files newer than 24h: $recent"
+  else
+    emit OK failed "no files newer than 24h"
+  fi
+else
+  emit OK failed "dir absent"
+fi
+
+# --- 6. disable / nosum markers absent ---
+if [ -e "$MEMD/disable" ]; then
+  emit WARN memd_disable "present: $MEMD/disable"
+else
+  emit OK memd_disable "absent"
+fi
+if [ -e "$MEMD/nosum" ]; then
+  emit WARN memd_nosum "present: $MEMD/nosum"
+else
+  emit OK memd_nosum "absent"
+fi
+
+# --- 7. systemd user service results ---
+have_systemctl=0
+if command -v systemctl >/dev/null 2>&1; then have_systemctl=1; fi
+
+for unit in memdrain.service chh-memory.service; do
+  key=$(printf '%s' "$unit" | sed -e 's/\.service$//' -e 's/[-.]/_/g')_result
+  if [ "$have_systemctl" = 1 ]; then
+    res=$(systemctl --user show -p Result --value "$unit" 2>/dev/null | tr -d '[:space:]')
+    if [ "$res" = "success" ]; then
+      emit OK "$key" "Result=success"
+    else
+      emit WARN "$key" "Result=${res:-unknown}"
+    fi
+  else
+    emit WARN "$key" "systemctl unavailable"
+  fi
+done
+
+# --- 8. systemd user timers active ---
+for unit in memdrain.timer chh-memory.timer; do
+  key=$(printf '%s' "$unit" | sed -e 's/\.timer$//' -e 's/[-.]/_/g')_timer
+  if [ "$have_systemctl" = 1 ]; then
+    state=$(systemctl --user is-active "$unit" 2>/dev/null | tr -d '[:space:]')
+    if [ "$state" = "active" ]; then
+      emit OK "$key" "active"
+    else
+      emit WARN "$key" "${state:-inactive}"
+    fi
+  else
+    emit WARN "$key" "systemctl unavailable"
+  fi
+done
+
+# --- 9. long-term.md files <= 102400 bytes ---
+shopt -s nullglob
+files=("$ROOT/Claude/brain/memory/modes/"*/*" memory"/long-term.md)
+if [ "${#files[@]}" -eq 0 ]; then
+  emit OK modes_long_term "no matching files"
+else
+  bad=0
+  max=0
+  badname=""
+  for f in "${files[@]}"; do
+    sz=$(stat -c %s -- "$f" 2>/dev/null) || sz=0
+    [ "$sz" -gt "$max" ] && max=$sz
+    if [ "$sz" -gt 102400 ]; then
+      bad=$((bad + 1))
+      [ -z "$badname" ] && badname="$f"
+    fi
+  done
+  if [ "$bad" -gt 0 ]; then
+    emit WARN modes_long_term "$bad of ${#files[@]} over 102400 bytes (max=$max); first=$badname"
+  else
+    emit OK modes_long_term "${#files[@]} files, max=$max bytes"
+  fi
+fi
+
+# --- write report atomically and print ---
+ts=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+if [ -d "$MEMD" ] || mkdir -p "$MEMD" 2>/dev/null; then
+  tmp="$MEMD/.health.txt.$$"
+  if { printf '%s\n' "$ts"; printf '%s\n' "${LINES[@]}"; } > "$tmp" 2>/dev/null; then
+    mv -f -- "$tmp" "$REPORT" 2>/dev/null
+  else
+    rm -f -- "$tmp" 2>/dev/null
+  fi
+fi
+printf '%s\n' "$ts" "${LINES[@]}"
+exit "$WARN"

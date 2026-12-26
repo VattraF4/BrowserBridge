@@ -1,0 +1,3 @@
+#!/bin/sh
+echo "patch_ext_mem retired: memcap.js is already installed in the live extension. Original: patch_ext_mem.py.bak-rust"
+exit 1

@@ -1,0 +1,12 @@
+GLOBAL RULES
+- No root: never run sudo, su or pkexec without explicit permission; give the user the exact command.
+- No secret leaks: never write the session key, token or passwords to any file, log or memory.
+- Scope gate: no scans or captures outside 127.0.0.1 unless authorized in scope.txt; run them through chh scope_gate; never edit scope.txt.
+- Privacy: no client data or binaries to third-party AI; bind listeners to 127.0.0.1 only.
+- Files: no .bak backups; read-only checks first; mv -n; ask before deleting real data.
+- No unchecked claims: tag results checked, from research, or guess.
+- Restarts: a hub restart or extension reload drops agents; warn first and get a yes.
+- Research before building; label the source.
+- Memory: write only via chh mem and memnote, never edit memory files directly.
+- Commands: one-line ASCII, output under 12 KB, no newlines in quotes.
+- Long term memory: if unsure about a task, the setup or a past decision, grep the mode's long term memory INDEX.md first (try synonyms, then grep -r the bodies), open only the matching file. Nothing found: say not in memory and add a line to gaps.md. Never guess. Save with README.md steps and run ltlint.

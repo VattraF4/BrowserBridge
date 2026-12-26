@@ -1,0 +1,73 @@
+import sys, struct
+from unicorn import *
+from unicorn import x86_const as X
+from unicorn import arm64_const as A
+def regmap(arch):
+    if arch == "x64":
+        n = ["rax","rbx","rcx","rdx","rsi","rdi","rbp","rsp","r8","r9","r10","r11","r12","r13","r14","r15","rip"]
+        return dict((r, getattr(X, "UC_X86_REG_" + r.upper())) for r in n)
+    m = dict(("x%d" % i, getattr(A, "UC_ARM64_REG_X%d" % i)) for i in range(31))
+    m["sp"] = A.UC_ARM64_REG_SP
+    m["pc"] = A.UC_ARM64_REG_PC
+    return m
+def run(arch, code, base=0x100000, entry=None, regs=None, maxins=100000, trace=False, dump=()):
+    rm = regmap(arch)
+    uc = Uc(UC_ARCH_X86, UC_MODE_64) if arch == "x64" else Uc(UC_ARCH_ARM64, UC_MODE_ARM)
+    size = max(0x1000, (len(code) + 0xfff) // 0x1000 * 0x1000)
+    uc.mem_map(base, size)
+    uc.mem_write(base, code)
+    uc.mem_map(0x7000000, 0x100000)
+    uc.mem_map(0x9000000, 0x10000)
+    stop = base + len(code)
+    sp = 0x7080000
+    if arch == "x64":
+        sp -= 8
+        uc.mem_write(sp, struct.pack("<Q", stop))
+        uc.reg_write(X.UC_X86_REG_RSP, sp)
+    else:
+        uc.reg_write(A.UC_ARM64_REG_SP, sp)
+        uc.reg_write(A.UC_ARM64_REG_X30, stop)
+    for k, v in (regs or {}).items():
+        uc.reg_write(rm[k], v)
+    out = bytearray()
+    tr = []
+    if trace:
+        def th(u, a, s, d):
+            if len(tr) < 2000:
+                tr.append((a, bytes(u.mem_read(a, s)).hex()))
+        uc.hook_add(UC_HOOK_CODE, th)
+    def sysx(u, d):
+        n = u.reg_read(X.UC_X86_REG_RAX)
+        if n == 1:
+            p = u.reg_read(X.UC_X86_REG_RSI)
+            c = u.reg_read(X.UC_X86_REG_RDX)
+            out.extend(u.mem_read(p, c))
+            u.reg_write(X.UC_X86_REG_RAX, c)
+        elif n in (60, 231):
+            u.emu_stop()
+    def sysa(u, intno, d):
+        n = u.reg_read(A.UC_ARM64_REG_X8)
+        if n == 64:
+            p = u.reg_read(A.UC_ARM64_REG_X1)
+            c = u.reg_read(A.UC_ARM64_REG_X2)
+            out.extend(u.mem_read(p, c))
+            u.reg_write(A.UC_ARM64_REG_X0, c)
+        elif n in (93, 94):
+            u.emu_stop()
+    if arch == "x64":
+        uc.hook_add(UC_HOOK_INSN, sysx, None, 1, 0, X.UC_X86_INS_SYSCALL)
+    else:
+        uc.hook_add(UC_HOOK_INTR, sysa)
+    crash = None
+    try:
+        uc.emu_start(entry or base, stop, count=maxins)
+    except UcError as e:
+        crash = str(e)
+    res = dict((k, uc.reg_read(v)) for k, v in rm.items())
+    mems = []
+    for a, l in dump:
+        try:
+            mems.append((a, bytes(uc.mem_read(a, l)).hex()))
+        except UcError:
+            mems.append((a, "unmapped"))
+    return {"regs": res, "crash": crash, "out": bytes(out), "trace": tr, "mem": mems}

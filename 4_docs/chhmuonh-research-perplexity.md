@@ -1,0 +1,13 @@
+# chhmuonh research note (perplexity, 2026-11-28, versions NOT verified by us)
+- Verdict: port the interfaces, not line by line. Keep CLI names, flags, exit codes.
+- Layout: one multicall binary plus stubs for old names; daemon only for the hub.
+- Hub: tokio + axum on 127.0.0.1. Socket activation and sd_notify only in Phase 4.
+- Processes: tokio::process + nix/rustix setsid, killpg, SIGTERM then SIGKILL. command-group dropped (old). Keep tmux for bbsess.
+- Files: tempfile atomic write (fsync file, rename, fsync dir). Locks via fs4, fd-lock or rustix flock; busy = exit 3. notify for inotify.
+- Native host: hand-rolled 4-byte native-endian length loop, size cap, never log raw payloads.
+- Wayland: ashpd portal is a later option; keep evdev for eyectl.
+- Secrets: hand-written scanner, redact before logging or serializing.
+- Tests: assert_cmd, trycmd, insta, differential run against the Python tool.
+- Build: glibc, lld or mold, cargo vendor, thin LTO, strip.
+- Agent CLI: batch, --max-bytes, continuation token, JSON summary. Exit codes 0 ok, 2 usage, 3 busy, 4 timeout, 5 not found, 6 permission, 7 partial batch (4-7 additive, task T063).
+- TODO: check crates.io before pinning clap serde nix tempfile fd-lock secrecy zeroize.

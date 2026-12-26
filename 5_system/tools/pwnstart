@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# pwnstart BIN [LIBC] : read-only pwn triage into triage/, patched copy via pwninit, solve.py template
+set -u
+BIN=${1:?usage: pwnstart BIN [LIBC]}; LIBC=${2:-}; P=$HOME/ctf-env/bin; O=triage; mkdir -p $O
+file "$BIN" > $O/file.txt 2>&1
+$P/pwn checksec "$BIN" > $O/checksec.txt 2>&1
+[ "${SECCOMP:-0}" = 1 ] && timeout 10 seccomp-tools dump "$BIN" > $O/seccomp.txt 2>&1 </dev/null || echo "seccomp skipped (runs the binary, set SECCOMP=1 to enable)" > $O/seccomp.txt
+rabin2 -i "$BIN" > $O/imports.txt 2>&1
+strings -a "$BIN" | grep -a -i -E "/bin/sh|flag|cat |system" | head -40 > $O/strings.txt
+$P/ROPgadget --binary "$BIN" > $O/rop.txt 2>&1; tail -1 $O/rop.txt > $O/rop_count.txt
+[ -n "$LIBC" ] && [ -f "$LIBC" ] && one_gadget "$LIBC" > $O/one_gadget.txt 2>&1
+if [ -n "$LIBC" ] && [ ! -e solve.py ]; then mkdir -p patched && cp -n "$BIN" patched/ && cp -n "$LIBC" patched/ && (cd patched && pwninit --bin "$(basename "$BIN")" --libc "$(basename "$LIBC")" --no-template > ../$O/pwninit.txt 2>&1); fi
+if [ ! -e solve.py ]; then printf "%s\n" "#!/usr/bin/env python3" "from pwn import *" "context.arch = \"amd64\"" "context.terminal = [\"tmux\", \"new-window\", \"-c\", \"{cwd}\"]" "BIN = \"./$BIN\"" "elf = ELF(BIN, checksec=False)" "GDBS = \"set pagination off\nbreak main\ncontinue\"" "def start():" "    if args.REMOTE: return remote(args.HOST, int(args.PORT))" "    if args.GDB: return gdb.debug(BIN, gdbscript=GDBS)" "    return process(BIN)" "io = start()" "# TODO: leak, payload" > solve.py; fi
+echo "pwnstart done: $O/ ; solve.py"; cat $O/checksec.txt | tail -7; cat $O/rop_count.txt

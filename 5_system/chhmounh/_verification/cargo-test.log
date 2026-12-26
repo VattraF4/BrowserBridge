@@ -1,0 +1,645 @@
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/z/my-project/work/Claude/bridge/Cargo.toml
+workspace: /home/z/my-project/work/Claude/Cargo.toml
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded crypto-common v0.1.7
+  Downloaded color_quant v1.1.0
+  Downloaded adler2 v2.0.1
+  Downloaded byteorder-lite v0.1.0
+  Downloaded cfg-if v1.0.5
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded webpki-roots v0.26.11
+  Downloaded idna_adapter v1.2.2
+  Downloaded digest v0.10.7
+  Downloaded block-buffer v0.10.4
+  Downloaded cpufeatures v0.2.17
+  Downloaded zerovec-derive v0.11.7
+  Downloaded form_urlencoded v1.2.3
+  Downloaded subtle v2.6.1
+  Downloaded untrusted v0.9.0
+  Downloaded generic-array v0.14.7
+  Downloaded equivalent v1.0.3
+  Downloaded sha1_smol v1.0.1
+  Downloaded errno v0.3.15
+  Downloaded zeroize v1.9.2
+  Downloaded yoke-derive v0.8.4
+  Downloaded version_check v0.9.5
+  Downloaded quick-error v2.0.1
+  Downloaded percent-encoding v2.3.2
+  Downloaded potential_utf v0.1.6
+  Downloaded zerofrom v0.1.8
+  Downloaded zmij v1.0.23
+  Downloaded zune-core v0.5.4
+  Downloaded zerotrie v0.2.5
+  Downloaded zune-jpeg v0.5.15
+  Downloaded itoa v1.0.19
+  Downloaded zerovec v0.11.9
+  Downloaded fdeflate v0.3.7
+  Downloaded foldhash v0.2.0
+  Downloaded zlib-rs v0.6.9
+  Downloaded utf8_iter v1.1.0
+  Downloaded shlex v2.0.1
+  Downloaded simd-adler32 v0.3.10
+  Downloaded tinystr v0.8.5
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded synstructure v0.14.0
+  Downloaded quote v1.0.47
+  Downloaded sha2 v0.10.9
+  Downloaded utf_types v1.0.0
+  Downloaded find-msvc-tools v0.1.17
+  Downloaded autocfg v1.5.1
+  Downloaded unicode-ident v1.0.27
+  Downloaded base64 v0.22.1
+  Downloaded iana-time-zone v0.1.65
+  Downloaded rustls-pki-types v1.16.0
+  Downloaded litemap v0.8.3
+  Downloaded writeable v0.6.4
+  Downloaded smallvec v1.16.6
+  Downloaded gif v0.14.2
+  Downloaded yoke v0.8.4
+  Downloaded fastrand v2.5.0
+  Downloaded weezl v0.1.12
+  Downloaded bytemuck v1.25.2
+  Downloaded crc32fast v1.5.6
+  Downloaded displaydoc v0.2.7
+  Downloaded once_cell v1.21.4
+  Downloaded serde_derive v1.0.229
+  Downloaded bitflags v2.13.2
+  Downloaded getrandom v0.2.17
+  Downloaded icu_provider v2.4.0
+  Downloaded proc-macro2 v1.0.107
+  Downloaded log v0.4.35
+  Downloaded num-traits v0.2.19
+  Downloaded serde_core v1.0.229
+  Downloaded tempfile v3.27.0
+  Downloaded getrandom v0.4.3
+  Downloaded miniz_oxide v0.9.1
+  Downloaded miniz_oxide v0.8.9
+  Downloaded image-webp v0.2.5
+  Downloaded flate2 v1.1.11
+  Downloaded serde v1.0.229
+  Downloaded url v2.5.9
+  Downloaded icu_normalizer_data v2.4.0
+  Downloaded uuid v1.29.3
+  Downloaded icu_collections v2.4.0
+  Downloaded typenum v1.20.1
+  Downloaded icu_locale_core v2.4.0
+  Downloaded memchr v2.8.3
+  Downloaded rustls-webpki v0.103.17
+  Downloaded ureq v2.12.1
+  Downloaded png v0.18.1
+  Downloaded indexmap v2.14.2
+  Downloaded idna v1.1.0
+  Downloaded cc v1.13.0
+  Downloaded hashbrown v0.17.2
+  Downloaded aho-corasick v1.1.5
+  Downloaded regex v1.13.2
+  Downloaded icu_properties v2.4.0
+  Downloaded serde_json v1.0.154
+  Downloaded moxcms v0.8.1
+  Downloaded icu_properties_data v2.4.0
+  Downloaded webpki-roots v1.0.12
+  Downloaded chrono v0.4.45
+  Downloaded syn v3.0.10
+  Downloaded image v0.25.10
+  Downloaded regex-syntax v0.8.12
+  Downloaded rustls v0.23.48
+  Downloaded rustix v1.1.6
+  Downloaded icu_normalizer v2.4.0
+  Downloaded regex-automata v0.4.19
+  Downloaded pxfm v0.1.30
+  Downloaded libc v0.2.191
+  Downloaded ring v0.17.14
+  Downloaded linux-raw-sys v0.12.1
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling cfg-if v1.0.5
+   Compiling libc v0.2.191
+   Compiling syn v3.0.10
+   Compiling memchr v2.8.3
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling hashbrown v0.17.2
+   Compiling serde_json v1.0.154
+   Compiling equivalent v1.0.3
+   Compiling indexmap v2.14.2
+   Compiling foldhash v0.2.0
+   Compiling itoa v1.0.19
+   Compiling autocfg v1.5.1
+   Compiling num-traits v0.2.19
+   Compiling synstructure v0.14.0
+   Compiling zerofrom-derive v0.1.8
+   Compiling zerofrom v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling stable_deref_trait v1.2.1
+   Compiling getrandom v0.4.3
+   Compiling bitflags v2.13.2
+   Compiling zerovec-derive v0.11.7
+   Compiling yoke v0.8.4
+   Compiling once_cell v1.21.4
+   Compiling displaydoc v0.2.7
+   Compiling serde v1.0.229
+   Compiling zerovec v0.11.9
+   Compiling serde_derive v1.0.229
+   Compiling aho-corasick v1.1.5
+   Compiling regex-syntax v0.8.12
+   Compiling iana-time-zone v0.1.65
+   Compiling chrono v0.4.45
+   Compiling regex-automata v0.4.19
+   Compiling tinystr v0.8.5
+   Compiling find-msvc-tools v0.1.17
+   Compiling rustix v1.1.6
+   Compiling utf_types v1.0.0
+   Compiling version_check v0.9.5
+   Compiling shlex v2.0.1
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling icu_locale_core v2.4.0
+   Compiling regex v1.13.2
+   Compiling cc v1.13.0
+   Compiling generic-array v0.14.7
+   Compiling utf8_iter v1.1.0
+   Compiling potential_utf v0.1.6
+   Compiling zerotrie v0.2.5
+   Compiling linux-raw-sys v0.12.1
+   Compiling icu_normalizer_data v2.4.0
+   Compiling simd-adler32 v0.3.10
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling ring v0.17.14
+   Compiling icu_collections v2.4.0
+   Compiling adler2 v2.0.1
+   Compiling typenum v1.20.1
+   Compiling base64 v0.22.1
+   Compiling fastrand v2.5.0
+   Compiling crc32fast v1.5.6
+   Compiling zeroize v1.9.2
+   Compiling tempfile v3.27.0
+   Compiling rustls-pki-types v1.16.0
+   Compiling smallvec v1.16.6
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling miniz_oxide v0.9.1
+   Compiling getrandom v0.2.17
+   Compiling untrusted v0.9.0
+   Compiling flate2 v1.1.11
+   Compiling idna_adapter v1.2.2
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling rustls v0.23.48
+   Compiling percent-encoding v2.3.2
+   Compiling form_urlencoded v1.2.3
+   Compiling digest v0.10.7
+   Compiling idna v1.1.0
+   Compiling rustls-webpki v0.103.17
+   Compiling webpki-roots v1.0.12
+   Compiling miniz_oxide v0.8.9
+   Compiling fdeflate v0.3.7
+   Compiling quick-error v2.0.1
+   Compiling zune-core v0.5.4
+   Compiling pxfm v0.1.30
+   Compiling subtle v2.6.1
+   Compiling cpufeatures v0.2.17
+   Compiling log v0.4.35
+   Compiling color_quant v1.1.0
+   Compiling weezl v0.1.12
+   Compiling byteorder-lite v0.1.0
+   Compiling image-webp v0.2.5
+   Compiling moxcms v0.8.1
+   Compiling gif v0.14.2
+   Compiling sha2 v0.10.9
+   Compiling zune-jpeg v0.5.15
+   Compiling png v0.18.1
+   Compiling webpki-roots v0.26.11
+   Compiling url v2.5.9
+   Compiling chh-hub v1.1.0 (/home/z/my-project/work/Claude/hub)
+   Compiling bytemuck v1.25.2
+   Compiling image v0.25.10
+warning: field `name` is never read
+   --> hub/src/server.rs:141:5
+    |
+140 | struct Client {
+    |        ------ field in this struct
+141 |     name: String,
+    |     ^^^^
+    |
+    = note: `Client` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `chh-hub` (lib) generated 1 warning
+   Compiling ureq v2.12.1
+   Compiling uuid v1.29.3
+   Compiling psmux v1.1.0 (/home/z/my-project/work/Claude/psmux)
+warning: unused import: `BufRead`
+ --> psmux/src/client.rs:8:15
+  |
+8 | use std::io::{BufRead, BufReader, Write};
+  |               ^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `state_dir`
+  --> psmux/src/daemon.rs:10:27
+   |
+10 | use crate::{random_token, state_dir, token_eq};
+   |                           ^^^^^^^^^
+
+warning: unused import: `BufRead`
+  --> psmux/src/daemon.rs:13:15
+   |
+13 | use std::io::{BufRead, BufReader, Read, Write};
+   |               ^^^^^^^
+
+warning: unnecessary `unsafe` block
+  --> psmux/src/client.rs:94:9
+   |
+94 |         unsafe { cmd.process_group(0) };
+   |         ^^^^^^ unnecessary `unsafe` block
+   |
+   = note: `#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default
+
+warning: unnecessary `unsafe` block
+  --> psmux/src/daemon.rs:71:9
+   |
+71 |         unsafe { cmd.process_group(0) };
+   |         ^^^^^^ unnecessary `unsafe` block
+
+warning: variable does not need to be mutable
+   --> psmux/src/daemon.rs:187:5
+    |
+187 |     mut stream: TcpStream,
+    |     ----^^^^^^
+    |     |
+    |     help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling chhaitap v1.1.0 (/home/z/my-project/work/Claude/aitap)
+warning: `psmux` (lib) generated 6 warnings (run `cargo fix --lib -p psmux` to apply 4 suggestions)
+   Compiling sha1_smol v1.0.1
+warning: field `handle` is never read
+  --> psmux/tests/roundtrip.rs:15:5
+   |
+13 | struct TestDaemon {
+   |        ---------- field in this struct
+14 |     dir: std::path::PathBuf,
+15 |     handle: std::thread::JoinHandle<u16>,
+   |     ^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `psmux` (test "roundtrip") generated 1 warning
+   Compiling chhtools v1.1.0 (/home/z/my-project/work/Claude/tools)
+warning: unused import: `env_dir`
+ --> tools/src/agents.rs:3:19
+  |
+3 | use crate::util::{env_dir, iso_now, now_epoch};
+  |                   ^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `clamp_len`
+  --> tools/src/fsmem.rs:15:33
+   |
+15 | use crate::util::{atomic_write, clamp_len, env_dir2, expand_tilde, home, read_json, write_json};
+   |                                 ^^^^^^^^^
+
+warning: use of deprecated method `tempfile::TempDir::into_path`: use TempDir::keep()
+   --> tools/src/bbpage.rs:103:49
+    |
+103 |     let dir = tempfile::tempdir().expect("tmp").into_path();
+    |                                                 ^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated method `tempfile::TempDir::into_path`: use TempDir::keep()
+   --> tools/src/board.rs:182:49
+    |
+182 |     let dir = tempfile::tempdir().expect("tmp").into_path();
+    |                                                 ^^^^^^^^^
+
+warning: unreachable statement
+   --> tools/src/merged.rs:333:5
+    |
+291 |       let code = match c {
+    |  ________________-
+292 | |         'a'..='z' => return Some((30 + (c as u8 - b'a') as u16, false)),
+293 | |         'A'..='Z' => return Some((30 + (c as u8 - b'A') as u16, true)),
+294 | |         '1'..='9' => return Some(((c as u8 - b'1') as u16 + 2, false)),
+...   |
+331 | |         _ => return None,
+332 | |     };
+    | |_____- any code following this `match` expression is unreachable, as all arms diverge
+333 |       let _ = code;
+    |       ^^^^^^^^^^^^^ unreachable statement
+    |
+    = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of deprecated method `tempfile::TempDir::into_path`: use TempDir::keep()
+   --> tools/src/memd2.rs:227:49
+    |
+227 |     let tmp = tempfile::tempdir().expect("tmp").into_path();
+    |                                                 ^^^^^^^^^
+
+warning: variable does not need to be mutable
+   --> tools/src/board.rs:188:9
+    |
+188 |     let mut buf: Vec<u8> = Vec::new();
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> tools/src/chat.rs:356:9
+    |
+356 |     let mut cancelled = false;
+    |         ----^^^^^^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: unused variable: `agent`
+   --> tools/src/memory.rs:350:15
+    |
+350 | fn ai_summary(agent: &str, prior: &str, events: &[Value], provider: &str) -> String {
+    |               ^^^^^ help: if this is intentional, prefix it with an underscore: `_agent`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `agent` is never read
+   --> tools/src/chat.rs:216:5
+    |
+212 | struct HubConn {
+    |        ------- field in this struct
+...
+216 |     agent: String,
+    |     ^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `clock_hm` is never used
+  --> tools/src/util.rs:74:8
+   |
+74 | pub fn clock_hm() -> String {
+   |        ^^^^^^^^
+
+warning: `chhtools` (bin "chh" test) generated 11 warnings (run `cargo fix --bin "chh" -p chhtools --tests` to apply 5 suggestions)
+   Compiling chhmounh-host v1.1.0 (/home/z/my-project/work/Claude/bridge)
+warning: unused import: `std::os::unix::process::CommandExt as _`
+   --> bridge/src/mux.rs:284:33
+    |
+284 | ...                   use std::os::unix::process::CommandExt as _;
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `home_dir` is never used
+ --> bridge/src/util.rs:8:8
+  |
+8 | pub fn home_dir() -> PathBuf {
+  |        ^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `chhmounh-host` (bin "chhmounh-host" test) generated 2 warnings (run `cargo fix --bin "chhmounh-host" -p chhmounh-host --tests` to apply 1 suggestion)
+warning: unused import: `Read`
+  --> hub/tests/integration.rs:10:26
+   |
+10 | use std::io::{BufReader, Read};
+   |                          ^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `which` is never used
+  --> bridge/src/util.rs:13:8
+   |
+13 | pub fn which(binary: &str) -> Option<String> {
+   |        ^^^^^
+
+warning: `chh-hub` (test "integration") generated 1 warning (run `cargo fix --test "integration" -p chh-hub` to apply 1 suggestion)
+warning: unused import: `Read`
+  --> hub/tests/mesh_integration.rs:11:26
+   |
+11 | use std::io::{BufReader, Read};
+   |                          ^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `chh-hub` (test "mesh_integration") generated 1 warning (run `cargo fix --test "mesh_integration" -p chh-hub` to apply 1 suggestion)
+warning: `chhmounh-host` (bin "chhmounh-host") generated 3 warnings (2 duplicates)
+warning: `psmux` (lib test) generated 6 warnings (6 duplicates)
+   Compiling eye v0.1.0 (/home/z/my-project/work/Claude/eye)
+warning: `chh-hub` (lib test) generated 1 warning (1 duplicate)
+warning: unused dependency `serde`
+  --> psmux/Cargo.toml:13:1
+   |
+13 | serde = { version = "1", features = ["derive"] }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `serde`
+warning: `psmux` (manifest) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 54.64s
+     Running unittests src/lib.rs (target/debug/build/chh-hub/2a36d419777896c5/out/chhhub-2a36d419777896c5)
+
+running 17 tests
+test b64::tests::rfc4648_vectors ... ok
+test b64::tests::decode_roundtrip ... ok
+test mesh::tests::names_are_sanitized ... ok
+test b64::tests::websocket_guid_accept ... ok
+test mesh::tests::static_peer_parsing ... ok
+test mesh::tests::random_hex_shapes ... ok
+test redact::tests::control_char_detection ... ok
+test sha1::tests::rfc3174_vectors ... ok
+test tests::constant_time_token_compare ... ok
+test tests::login_validation ... ok
+test tests::send_frame_shape ... ok
+test ws::tests::frame_roundtrip_masked_large ... ok
+test ws::tests::frame_roundtrip_unmasked ... ok
+test ws::tests::handshake_roundtrip_over_tcp ... ok
+test ws::tests::oversize_frame_rejected ... ok
+test ws::tests::ping_is_answered_and_fragments_assemble ... ok
+test redact::tests::redacts_keys_tokens_and_hex ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running unittests src/main.rs (target/debug/build/chh-hub/9245a0c0837a28e3/out/chh_hub-9245a0c0837a28e3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/integration.rs (target/debug/build/chh-hub/b73524616e228e6c/out/integration-b73524616e228e6c)
+
+running 10 tests
+test duplicate_name_is_rejected ... ok
+test limit_transition_fans_out_handoff ... ok
+test hub_capture_writes_redacted_buffer ... ok
+test login_ok_and_bad_token_rejected ... ok
+test redact_module_shared_with_hub ... ok
+test offline_target_gets_a_nack ... ok
+test routes_messages_between_agents ... ok
+test routing_burst_no_drops_at_moderate_depth ... ok
+test shot_frames_are_stored_and_acked ... ok
+test status_updates_registry_and_status_json ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.81s
+
+     Running tests/mesh_integration.rs (target/debug/build/chh-hub/acda93cb8c5a1cf6/out/mesh_integration-acda93cb8c5a1cf6)
+
+running 2 tests
+test two_hubs_link_and_route_across ... ok
+test mesh_login_with_wrong_token_is_refused ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.50s
+
+     Running unittests src/lib.rs (target/debug/build/chhaitap/b3af13394beb5f33/out/chhaitap-b3af13394beb5f33)
+
+running 13 tests
+test chat::tests::transient_classification ... ok
+test chat::tests::request_shape_text_and_vision ... ok
+test img::tests::crop_and_scale ... ok
+test img::tests::mime_detection ... ok
+test img::tests::png_header_dimensions ... ok
+test sse::tests::chat_delta_fields ... ok
+test sse::tests::handles_split_chunks ... ok
+test sse::tests::multi_line_data_and_comments ... ok
+test sse::tests::parses_basic_stream ... ok
+test tests::config_file_overrides ... ok
+test tests::provider_table_covers_the_asked_taps ... ok
+test tests::resolve_uses_env_then_errors_cleanly ... ok
+test img::tests::jpeg_conversion_and_downscale ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/e2e.rs (target/debug/build/chhaitap/bc6f6ea237843966/out/e2e-bc6f6ea237843966)
+
+running 4 tests
+test reasoning_only_reply_falls_back ... ok
+test streaming_ask_collects_deltas ... ok
+test vision_request_carries_image_part ... ok
+test nonstream_ask_and_error_paths ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s
+
+     Running unittests src/main.rs (target/debug/build/chhmounh-host/798db2497bf2a56b/out/chhmounh_host-798db2497bf2a56b)
+
+running 22 tests
+test bridge::tests::parse_end_requires_marker ... ok
+test bridge::tests::shlex_quote_safe_paths ... ok
+test bridge::tests::strip_region_borrows ... ok
+test hubinfo::tests::hello_reports_hub_shape ... ok
+test hubinfo::tests::online_agents_filter ... ok
+test mux::tests::detect_respects_env_override ... ok
+test bridge::tests::parse_end_matches_regex_oracle ... ok
+test protocol::tests::framing_round_trip ... ok
+test protocol::tests::oversized_frame_rejected ... ok
+test protocol::tests::partial_frame_is_eof ... ok
+test redact::tests::detects_confirm_prompts ... ok
+test redact::tests::redact_outputs_match_python_host ... ok
+test redact::tests::redacts_bearer_headers ... ok
+test redact::tests::redacts_keyword_secrets ... ok
+test redact::tests::redacts_password_and_passphrase_prompts ... ok
+test redact::tests::redacts_private_key_blocks ... ok
+test redact::tests::truncate_keeps_head_and_tail ... ok
+test redact::tests::truncate_small_output_untouched ... ok
+test util::tests::run_id_defaults_to_uuid_when_falsy ... ok
+test util::tests::shlex_quote_matches_python ... ok
+test util::tests::which_finds_real_binary ... ok
+test mux::tests::plain_backend_runs_a_shell_session ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running unittests src/bin/fake-tmux.rs (target/debug/build/chhmounh-host/18180e6e967d51b9/out/fake_tmux-18180e6e967d51b9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/integration.rs (target/debug/build/chhmounh-host/d5adf68d433844ff/out/integration-d5adf68d433844ff)
+
+running 20 tests
+test echo_hi_done_exit0_output_hi ... ok
+test cwd_persists_between_runs ... ok
+test false_command_fails_exit1 ... ok
+test invalid_json_frame_errors_not_crash ... ok
+test lines_mode_stops_at_first_failure ... ok
+test long_output_truncated_and_logged ... ok
+test huge_timeout_is_clamped_and_run_completes ... ok
+test password_event_seen ... ok
+test ping_round_trip ... ok
+test pipestatus_reported ... ok
+test run_error_when_nothing_to_run ... ok
+test save_new_subdir_utf8_unchanged_backup ... ok
+test save_refuses_unsafe_paths_and_sites ... ok
+test script_mode_executes_temp_script ... ok
+test secrets_are_redacted ... ok
+test stop_during_run_returns_stopped ... ok
+test password_prompt_emits_needs_user ... ok
+test unknown_command_runs_silently_done ... ok
+test unsupported_message_type_errors ... ok
+test timeout_propagates ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.23s
+
+     Running unittests src/main.rs (target/debug/build/chhtools/f4734343698fb0fc/out/chh-f4734343698fb0fc)
+
+running 2 tests
+test bgrep::tests::file_size_guard_constant ... ok
+test traffic::tests::reads_missing_file_gracefully ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/eye/649afce61dfb426d/out/eye-649afce61dfb426d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/psmux/957f73f77da6d989/out/psmux-957f73f77da6d989)
+
+running 3 tests
+test scroll::tests::keeps_small_buffers_verbatim ... ok
+test scroll::tests::utf8_never_sliced_mid_char ... ok
+test scroll::tests::caps_on_newline_boundaries ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/psmux/97c500b7c4e064f7/out/psmux-97c500b7c4e064f7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/roundtrip.rs (target/debug/build/psmux/edba2f7cd006f27f/out/roundtrip-edba2f7cd006f27f)
+
+running 5 tests
+test daemon_writes_state_and_authenticates ... ok
+test bad_session_name_rejected ... ok
+test unknown_session_errors_cleanly ... ok
+test wrong_token_is_rejected ... ok
+test session_lifecycle_and_capture ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+   Doc-tests chhhub
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests chhaitap
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests psmux
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

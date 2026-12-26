@@ -1,0 +1,30 @@
+﻿# RaVattraBridge - git ignore
+# runtime / state / generated output
+.runtime/
+ts-state/
+.chhmounh/
+*.log
+*.pid
+*.tmp
+*.bak
+*.bak-*
+*.old-*
+.DS_Store
+Thumbs.db
+# secrets / local config
+.bb-hub-token
+*.token
+*.key
+.env
+.env.*
+# python / node
+__pycache__/
+*.pyc
+node_modules/
+# editor
+.vscode/
+.idea/
+*.swp
+
+# extension runtime state
+**/.chhmounh/

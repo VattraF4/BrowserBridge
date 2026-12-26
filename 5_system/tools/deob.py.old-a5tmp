@@ -1,0 +1,72 @@
+import sys, re, base64, binascii
+CODECS = ["cp037", "cp500", "cp1140", "utf-8", "utf-16-le", "latin-1"]
+def score(s):
+    if not s:
+        return 0.0
+    ok = sum(1 for c in s if c.isalnum() or c in " _-.{}:/")
+    return ok / len(s)
+def decode_auto(raw):
+    best = []
+    for c in CODECS:
+        try:
+            s = raw.decode(c)
+        except Exception:
+            continue
+        best.append((score(s) + (0.01 if c == "cp037" else 0), c, s))
+    best.sort(key=lambda x: -x[0])
+    return [(c, s) for (_, c, s) in best[:3]]
+def b64_try(t):
+    try:
+        d = base64.b64decode(t, validate=True)
+        return d if d and score(d.decode("latin-1")) > 0.85 else None
+    except Exception:
+        return None
+def xor_single(raw):
+    out = []
+    for k in range(1, 256):
+        s = bytes(b ^ k for b in raw).decode("latin-1")
+        if score(s) > 0.95 and len(s) >= 4:
+            out.append((k, s))
+    return out
+def stack_strings(data):
+    out = []
+    for m in re.finditer(rb"(?:\xc6\x44\x24.\x2a|\xc6\x45.\x2a)", data):
+        pass
+    for m in re.finditer(rb"(?:\xc6[\x44\x45\x85][\x00-\xff]{1,2}[\x20-\x7e]){4,}", data):
+        out.append("".join(chr(b) for b in m.group(0) if 0x20 <= b < 0x7f))
+    return out
+def main(argv):
+    a = argv[1:]
+    if not a:
+        print("usage: deob.py HEX|b64:TEXT|FILE")
+        return 2
+    t = a[0]
+    if t.startswith("b64:"):
+        d = b64_try(t[4:])
+        print("b64:", d)
+        return 0
+    try:
+        raw = bytes.fromhex(t)
+    except ValueError:
+        raw = open(t, "rb").read()
+    for c, s in decode_auto(raw):
+        print("%-10s %s" % (c, s))
+    for k, s in xor_single(raw)[:5]:
+        print("xor 0x%02x %s" % (k, s))
+    return 0
+def selftest():
+    h = bytes.fromhex("9481899586998194856d8582838489836d878896a2a3")
+    r = decode_auto(h)
+    assert r[0] == ("cp037", "mainframe_ebcdic_ghost"), r
+    assert b64_try("aGVsbG8gd29ybGQ=") == b"hello world"
+    assert 0x5a in [k for k, _ in xor_single(bytes(b ^ 0x5a for b in b"hello world"))]
+if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        try:
+            selftest()
+            print("SELFTEST ok")
+        except Exception as ex:
+            print("SELFTEST FAIL", repr(ex))
+            sys.exit(1)
+    else:
+        sys.exit(main(sys.argv))

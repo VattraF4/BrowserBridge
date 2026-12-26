@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# cap TAG CMD... : run CMD, tee stdout+stderr to out/TAG/cmd-NN.log, write cmd-NN.meta (cmd, time, exit). Run from the case dir.
+set -u
+T=${1:?usage: cap TAG CMD...}; shift
+D=${CAPDIR:-$PWD/out}/$T; mkdir -p "$D"
+N=$(printf "%02d" $(( $(ls "$D" | grep -c "[.]log$") + 1 )))
+{ printf "$ %s\n" "$*"; date -u +%FT%TZ; } > "$D/cmd-$N.meta"
+"$@" 2>&1 | tee "$D/cmd-$N.log"; rc=${PIPESTATUS[0]}
+echo "exit=$rc" >> "$D/cmd-$N.meta"; exit $rc

@@ -1,0 +1,1 @@
+(function(root){'use strict';var BB=root.BB=root.BB||{};BB.adapters=BB.adapters||{};BB.adapters.deepseek=function(){return BB.adapters.factory('deepseek',BB.selectors.deepseek);};})(typeof globalThis!=='undefined'?globalThis:this);

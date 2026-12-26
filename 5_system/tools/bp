@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# bp BIN OFF... : PIE vaddr offsets (hex). gdb runs with ASLR off so PIE loads at 0x555555554000. Writes bp.gdb in cwd, runs to first hit, prints rip.
+set -u
+B=${1:?usage: bp BIN OFF...}; shift
+G=${BPOUT:-$PWD/bp.gdb}
+{ echo "set pagination off"; echo "set confirm off"; echo starti; echo "set \$base = 0x555555554000"; for o in "$@"; do echo "break *(\$base + $o)"; done; echo continue; echo "info registers rip"; echo "p/x \$base"; } > "$G"
+timeout 30 gdb -q -batch -x "$G" "$B" 2>&1 | tail -8

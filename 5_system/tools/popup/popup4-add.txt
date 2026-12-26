@@ -1,0 +1,21 @@
+PROF = [5, 7, 12, 6, 15, 11, 17, 18, 19, 2]
+def open_agent(i):
+    try:
+        subprocess.Popen(["google-chrome", "--profile-directory=Profile %d" % PROF[i - 1], "https://claude.ai"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    except Exception:
+        pass
+for i in range(1, 11):
+    tx = rows[i - 1][1]
+    cv.tag_bind(tx, "<ButtonPress-1>", lambda e, i=i: open_agent(i))
+    cv.tag_bind(tx, "<Enter>", lambda e, tx=tx: (cv.config(cursor="hand2"), cv.itemconfig(tx, fill="#c2185b")))
+    cv.tag_bind(tx, "<Leave>", lambda e, tx=tx: (cv.config(cursor=""), cv.itemconfig(tx, fill=INK)))
+PH = [0]
+def pulse():
+    PH[0] ^= 1
+    for dot, _t in rows:
+        if cv.itemcget(dot, "fill") == "#3ecf8e":
+            cv.itemconfig(dot, outline="#b8f0d4" if PH[0] else "#3ecf8e", width=2)
+        else:
+            cv.itemconfig(dot, outline="", width=1)
+    root.after(700, pulse)
+pulse()

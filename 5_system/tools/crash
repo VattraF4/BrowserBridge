@@ -1,0 +1,37 @@
+#!/home/akari/ctf-env/bin/python
+# crash CORE [BIN] : corefile triage. RIP/RSP, which mapping RIP+fault_addr fall in (main/libc/other/unmapped), rsp mod 16, cyclic_find on RIP and fault_addr if they look cyclic.
+import sys
+from pwnlib.context import context
+from pwnlib.elf.corefile import Corefile
+from pwnlib.util.cyclic import cyclic_find
+from pwnlib.util.packing import p64
+if len(sys.argv) < 2:
+    sys.exit("usage: crash CORE [BIN]")
+context.log_level = "error"
+core = Corefile(sys.argv[1])
+binpath = sys.argv[2] if len(sys.argv) > 2 else (core.exe.path if core.exe else "")
+def locate(addr):
+    for m in core.mappings:
+        if m.start <= addr < m.stop:
+            p = getattr(m, "path", "") or ""
+            if binpath and p and (p == binpath or p.endswith(binpath.split("/")[-1])):
+                return "main:" + p
+            if "libc" in p:
+                return "libc:" + p
+            return "mapped:" + (p or "anon")
+    return "unmapped"
+def try_cyclic(addr):
+    data = p64(addr & ((1 << 64) - 1))
+    try:
+        off = cyclic_find(data[:4])
+    except Exception:
+        return None
+    return off if off is not None and off >= 0 else None
+rip = core.pc; rsp = core.sp; fault = getattr(core, "fault_addr", rip)
+print("RIP:", hex(rip), "->", locate(rip))
+print("RSP:", hex(rsp), "rsp mod 16 =", rsp % 16, "(8 is normal right after a call, 0 is normal at function entry before push)")
+print("FAULT:", hex(fault), "->", locate(fault))
+for name, addr in (("RIP", rip), ("FAULT", fault)):
+    off = try_cyclic(addr)
+    if off is not None:
+        print(name, "looks cyclic, candidate offset =", off)

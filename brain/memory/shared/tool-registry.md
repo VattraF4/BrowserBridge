@@ -1,0 +1,18 @@
+- board [ok] board: task board. chh board add TITLE [OWNER] | set ID STATUS [NOTE] | list [STATUS] | show ID | owner ID AGENT | delete ID | clear
+- bbpage [ok] bbpage cap TAG [LIMIT] | get TAG OFFSET [LEN] | list. Page long output, TAG includes agent number.
+- mem [ok] mem add AGENT TEXT | read AGENT [N] | status AGENT | compact AGENT [KEEP]. Short-term memory, one line max 1500 chars.
+- memory [ok] memory add AGENT KIND TEXT | show | recall | facts | compact | tick | ls. JSONL transcript memory.
+- setmode [ok] setmode AGENT MODE | clear AGENT | show. Modes: ctf builder auditor psychology designer leader maintainer.
+- aitap [ok] aitap list | models [P] | ping [P] | ask PROVIDER PROMPT. Direct API providers, keys via env vars, none set yet.
+- ask [ok] ask AGENT PROMPT [TIMEOUT_SECONDS]. Prompt another agent.
+- bbjob [ok] bbjob start|list|wait|tail|kill|run (from manual, unverified syntax). Use for builds and long waits.
+- bblock [ok] bblock run|append|status (from manual, unverified syntax).
+- bbsess [ok] bbsess interactive sessions: tmux, gdb, python3 -i, nc (from manual, unverified syntax).
+- scope_gate [ok] scope_gate run|check|show. Pentest scope gate, nothing outside 127.0.0.1 unless in scope.txt.
+- probe [ok] probe [AGENT]. One line: hub state, agents online, agent last memory write, open tasks. Built by agent3 12-14.
+- ltlint [ok] ltlint. Lints brain/memory/modes/builder/long term memory: index to file map, type vs folder, frontmatter, 6 KB cap, supersedes in archive, secret scan. Run before each git commit there. Built by agent6 12-14.
+- modes: 12 now (added av writer social analyst translate), lists in boot.rs doctor.rs keeperlib.rs setmode.rs keeper.rs. boot loads long term memory/INDEX.md when present, else long-term.md. Handoffs in shared/handoff-contract.md, routing tests in shared/routing-evals.yaml. Built by agent6 12-14.
+- vcheck [ok] vcheck FILE [yt|r128]. Checks codec, size, fps, color tag, loudness, black and silent segments. Exit 0 = pass or warn. Built 12-14, checked 12-19 (agent1).
+- vsheet [ok] vsheet FILE [OUT.png] [COLSxROWS]. Contact sheet with pts timestamps, time-based fps so VFR is safe. 12-19 fix: drawtext text value now single-quoted, fallback warns on stderr (agent1).
+- gcheck [ok] gcheck FILE [MAXBYTES]. GIF check: header, size, frame count, loop flag. Built 12-14, not retested 12-19.
+- memexport ALLOWLIST OUTDIR JOBID (tools/memexport, 2026-12-22): export memory notes to JSONL, skips notes that look secret; OUTDIR must be outside git; read output before sending.

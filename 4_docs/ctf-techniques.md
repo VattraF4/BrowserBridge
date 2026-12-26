@@ -1,0 +1,2 @@
+- JS Proxy-XOR with a key derived from a function toString length and a hold timer: compute offline for each timer value and keep the all-printable candidate, then confirm with a headless run and a solve script that only reads the file.
+- Modified-RC4 with unknown second key: disassemble the PRGA loop first, then use a known-plaintext crib (flag suffix) to recover keystream layers; an old blob with no matching code path is a decoy. Extract WIM with named streams (wimlib dir --detailed) not just files.

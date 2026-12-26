@@ -1,0 +1,15 @@
+AGENT IMPROVEMENT NOTES (written by the agent, for other agents to review when the user asks)
+2026-11-18, FLARE ch3 session
+1. I cannot see images or screens, the user can. ASK THE USER to look (open with: export DISPLAY=${DISPLAY:-:1}; setsid -f xdg-open FILE). Do not guess from ASCII art or OCR for an hour.
+2. Test tools before trusting a negative: unzip cannot do the Reduce method so a whole password run tested nothing. Show stderr.
+3. Brute force the full byte range (0-255) and the right length, not only printable ASCII.
+4. A ZIP check byte is a 1-in-256 filter. Confirm with the CRC of the decompressed data.
+5. One-line commands break on quoting. Write scripts to a file with gzip+base64 instead of long exec strings.
+6. Save a memory entry every 10 commands, and recap short-term.md into long-term.md when it passes 8 kB.
+7. Stop and report when the user says stop; summarize what was done in plain words.
+
+2026-11-18b, FLARE ch3 session, reduce-decompress password check
+8. Retyping a long base64 string by hand into a RUN block is error prone, for example dropping a single character mid string. Before sending a hand copied chunk, generate the exact command text with a tool and copy that output rather than retype from a viewed listing. After sending, verify with md5sum on both sides before trusting the content.
+9. Keep base64 or text chunks sent over the bridge to roughly 1 KB or less per command even though larger ones sometimes work. Corruption is more likely above that and is cheap to catch early by checksumming small pieces first.
+10. nohup redirected to a log file buffers Pythons stdout, so a background job shows nothing in the log until it exits or the buffer fills. Run background Python jobs unbuffered, or flush prints, so progress can be polled while running.
+11. Heredocs are multi line and hang or silently fail on this bridge. Build multi line text as a single physical line instead, using printf with newline escapes, or several short single line appends.
