@@ -1,4 +1,4 @@
-﻿/* Chrome adapter â€” the only background/UI support module that calls chrome.*.
+/* Chrome adapter â€” the only background/UI support module that calls chrome.*.
  * v1.5: adds hub configuration (storage.local), openTab/notifyTabs/
  * firstAllowedTab helpers, and broadcastPopup. Site coverage now includes
  * lmarena.ai (matches browser.js's original second ALLOWED list). */
@@ -86,7 +86,7 @@
   function broadcastState(state) {
     broadcastPopup({ type: 'bb:state', state: state });
     if (state && state.pending && state.pending.length) badge(String(state.pending.length), '#b45309', 'Browser Bridge: command needs approval');
-    else if (state && state.current) badge('â€¦', '#2563eb', 'Chhmounh_V1: running');
+    else if (state && state.current) badge('...', '#2563eb', 'Chhmounh_V1: running');
     else if (state && state.hub && state.hub.connected) badge('H', '#2e9e5b', 'Chhmounh_V1: hub connected');
     else clearBadge();
   }
