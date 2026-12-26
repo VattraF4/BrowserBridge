@@ -28,3 +28,7 @@ node_modules/
 
 # extension runtime state
 **/.chhmounh/
+
+# binaries and screenshots
+5_system/chhmounh/bin/windows/
+5_system/screen-eye/shots/
